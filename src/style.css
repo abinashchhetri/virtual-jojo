@@ -1,0 +1,95 @@
+/* ─────────────────────────────────────────────
+   Emotional Pet — v3.0 Styles
+───────────────────────────────────────────── */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+}
+
+#pet-wrapper {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  bottom: 80px; left: 80px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ── Speech bubble ─── */
+.bubble {
+  background: rgba(255,255,255,0.96);
+  border: 2px solid #c8a8e8;
+  border-radius: 14px 14px 14px 4px;
+  padding: 7px 13px;
+  font-family: 'Press Start 2P', monospace, sans-serif;
+  font-size: 8px;
+  color: #7c5cbf;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(180,140,220,0.3);
+  transform-origin: bottom left;
+  animation: bubblePop 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+.bubble.hidden { opacity: 0; animation: none; pointer-events: none; }
+
+@keyframes bubblePop {
+  from { transform: scale(0.35); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ── Pet canvas wrapper ─── */
+.pet-container {
+  position: relative;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: filter 0.3s;
+}
+.pet-container:active { transform: scale(0.91); }
+
+/* ── Emotion glows — all 9 states ─── */
+.glow-happy   { filter: drop-shadow(0 0 12px rgba(180,130,230,0.55)); }
+.glow-excited { filter: drop-shadow(0 0 16px rgba(240,100, 80,0.60)); }
+.glow-sad     { filter: drop-shadow(0 0  8px rgba(100,120,200,0.40)); }
+.glow-sleepy  { filter: drop-shadow(0 0  8px rgba(120,160,220,0.40)); }
+.glow-tired   { filter: drop-shadow(0 0  6px rgba(140,140,180,0.30)); }
+.glow-amazed  { filter: drop-shadow(0 0 20px rgba(220,140,255,0.75)); }
+.glow-curious { filter: drop-shadow(0 0 14px rgba(100,200,220,0.55)); }
+.glow-annoyed { filter: drop-shadow(0 0 14px rgba(240,140, 60,0.65)); }
+.glow-yapping { filter: drop-shadow(0 0 18px rgba(160,100,220,0.70)); }
+
+/* ── Particles ─── */
+#particles { position: fixed; inset: 0; pointer-events: none; z-index: 10000; }
+.particle {
+  position: absolute;
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+  animation: particleFly 1.2s ease-out forwards;
+}
+@keyframes particleFly {
+  0%   { transform: translateY(0)    scale(0.3); opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: translateY(-80px) scale(1.6); opacity: 0; }
+}
+
+/* ── Shadow ─── */
+.pet-shadow {
+  position: absolute;
+  bottom: -7px; left: 50%;
+  transform: translateX(-50%);
+  width: 54px; height: 10px;
+  border-radius: 50%;
+  background: rgba(140,100,200,0.16);
+  animation: shadowPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shadowPulse {
+  0%,100% { transform: translateX(-50%) scaleX(1);   opacity: 0.16; }
+  50%      { transform: translateX(-50%) scaleX(0.8); opacity: 0.10; }
+}

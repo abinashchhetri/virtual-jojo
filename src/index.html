@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Emotional Pet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="pet-wrapper">
+    <div id="speech-bubble" class="bubble hidden">bebo!</div>
+    <div id="pet" class="pet-container">
+      <canvas id="petCanvas" width="96" height="128"></canvas>
+      <div class="pet-shadow"></div>
+    </div>
+  </div>
+  <div id="particles"></div>
+
+  <!-- Load order is critical -->
+  <script src="systems/stateManager.js"></script>
+  <script src="systems/timeSystem.js"></script>
+  <script src="systems/weatherSystem.js"></script>
+  <script src="systems/emotionSystem.js"></script>
+  <script src="systems/soundSystem.js"></script>
+  <script src="systems/personalitySystem.js"></script>
+  <script src="systems/behaviorSystem.js"></script>
+  <script src="systems/interactionSystem.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

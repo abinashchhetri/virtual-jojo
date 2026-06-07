@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bebo Panel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Nunito',sans-serif;background:#1a1428;color:#e8e0f8;border-radius:16px;padding:14px;overflow:hidden;user-select:none;border:1.5px solid #4a3870;}
+    .drag-bar{height:18px;display:flex;align-items:center;justify-content:center;cursor:move;margin-bottom:8px;opacity:0.4;}
+    .drag-dots{font-size:16px;letter-spacing:3px;color:#8878a8;}
+    .title{font-family:'Press Start 2P',monospace;font-size:9px;color:#c8a8f0;text-align:center;margin-bottom:10px;}
+    .badge-row{display:flex;gap:6px;justify-content:center;margin-bottom:10px;flex-wrap:wrap;}
+    .badge{font-size:9px;padding:3px 8px;border-radius:99px;border:1px solid;display:none;}
+    .badge.show{display:inline-block;}
+    .badge-night  {border-color:#6060c0;color:#9090f0;background:#1a1840;}
+    .badge-rain   {border-color:#4080c0;color:#80b8f0;background:#101828;}
+    .badge-storm  {border-color:#8040c0;color:#c080f0;background:#180828;}
+    .badge-snow   {border-color:#80b0d0;color:#c0d8f0;background:#101820;}
+    .badge-sunny  {border-color:#c0a020;color:#f0d060;background:#281808;}
+    .badge-yapping{border-color:#9060d0;color:#c090f8;background:#180820;animation:badgePulse 0.5s infinite alternate;}
+    .badge-annoyed{border-color:#c06020;color:#f09040;background:#201008;}
+    @keyframes badgePulse{to{opacity:0.5;}}
+    .stat-row{margin-bottom:9px;}
+    .stat-label{display:flex;justify-content:space-between;font-size:11px;color:#a898c8;margin-bottom:4px;}
+    .stat-label span{font-weight:700;color:#e8e0f8;}
+    .stat-bar{height:8px;background:#2e2048;border-radius:99px;overflow:hidden;}
+    .stat-fill{height:100%;border-radius:99px;transition:width 0.8s ease;}
+    .mood-box{background:#2a1e48;border-radius:10px;padding:9px;text-align:center;margin:10px 0;border:1px solid #4a3870;}
+    .mood-name{font-family:'Press Start 2P',monospace;font-size:9px;color:#c8a8f0;margin-bottom:3px;}
+    .mood-desc{font-size:11px;color:#8878a8;}
+    .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+    .btn{font-family:'Press Start 2P',monospace;font-size:7px;padding:10px 4px;border-radius:10px;border:2px solid;cursor:pointer;text-align:center;transition:transform .1s,opacity .1s;background:transparent;line-height:1.5;}
+    .btn:hover{opacity:.82;} .btn:active{transform:scale(.93);}
+    .btn-pet  {border-color:#d890b8;color:#d890b8;}
+    .btn-play {border-color:#80c0f0;color:#80c0f0;}
+    .btn-feed {border-color:#80d090;color:#80d090;}
+    .btn-sleep{border-color:#b080e0;color:#b080e0;}
+  </style>
+</head>
+<body>
+  <div class="drag-bar" id="dragBar"><span class="drag-dots">· · ·</span></div>
+  <div class="title">✦ bebo ✦</div>
+
+  <div class="badge-row">
+    <span class="badge badge-night"   id="badgeNight">🌙 night</span>
+    <span class="badge badge-sunny"   id="badgeSunny">☀️ sunny</span>
+    <span class="badge badge-rain"    id="badgeRain">🌧 rain</span>
+    <span class="badge badge-storm"   id="badgeStorm">⛈ storm</span>
+    <span class="badge badge-snow"    id="badgeSnow">❄️ snow</span>
+    <span class="badge badge-yapping" id="badgeYap">🗣 yapping!</span>
+    <span class="badge badge-annoyed" id="badgeAnn">😾 annoyed</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-label">💛 energy    <span id="eVal">80</span></div>
+    <div class="stat-bar"><div class="stat-fill" id="eBar" style="width:80%;background:#f5c842;"></div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-label">💜 mood      <span id="mVal">80</span></div>
+    <div class="stat-bar"><div class="stat-fill" id="mBar" style="width:80%;background:#b07de0;"></div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-label">💤 sleepy    <span id="sVal">20</span></div>
+    <div class="stat-bar"><div class="stat-fill" id="sBar" style="width:20%;background:#90c0f0;"></div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-label">🍡 hunger    <span id="hVal">20</span></div>
+    <div class="stat-bar"><div class="stat-fill" id="hBar" style="width:20%;background:#f09060;"></div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-label">💖 affection <span id="aVal">50</span></div>
+    <div class="stat-bar"><div class="stat-fill" id="aBar" style="width:50%;background:#f080a8;"></div></div>
+  </div>
+
+  <div class="mood-box">
+    <div class="mood-name" id="moodName">Happy</div>
+    <div class="mood-desc" id="moodDesc">bouncing with joy~</div>
+  </div>
+
+  <div class="btn-grid">
+    <button class="btn btn-pet"   onclick="act('pet')">🤝 pet</button>
+    <button class="btn btn-play"  onclick="act('play')">🎮 play</button>
+    <button class="btn btn-feed"  onclick="act('feed')">🍡 feed</button>
+    <button class="btn btn-sleep" onclick="act('sleep')">💤 sleep</button>
+  </div>
+
+  <script>
+    function act(t){ window.petBridge.sendPetAction(t); }
+
+    const NAMES = {
+      happy:'Happy', excited:'Excited!', sad:'Sad', sleepy:'Sleepy',
+      tired:'Tired', amazed:'Amazed!', curious:'Curious',
+      annoyed:'Annoyed!', yapping:'Yapping!!'
+    };
+    const DESCS = {
+      happy:'bouncing with joy~', excited:'sparkling everywhere!',
+      sad:'droopy and quiet...', sleepy:'zzz... so tired...',
+      tired:'needs to rest...', amazed:'whoa whoa whoa!!',
+      curious:'*stares intently*', annoyed:'grr!! stop it!!',
+      yapping:'bebo bebo bebo!!'
+    };
+    const WEATHER_DESCS = {
+      clear:'☀️', rain:'🌧️', snow:'❄️', storm:'⛈️', cloudy:'☁️'
+    };
+
+    window.petBridge.onStateUpdate((s) => {
+      document.getElementById('eVal').textContent = Math.round(s.energy);
+      document.getElementById('mVal').textContent = Math.round(s.mood);
+      document.getElementById('sVal').textContent = Math.round(s.sleepy);
+      document.getElementById('hVal').textContent = Math.round(s.hunger);
+      document.getElementById('aVal').textContent = Math.round(s.affection);
+      document.getElementById('eBar').style.width = s.energy    + '%';
+      document.getElementById('mBar').style.width = s.mood      + '%';
+      document.getElementById('sBar').style.width = s.sleepy    + '%';
+      document.getElementById('hBar').style.width = s.hunger    + '%';
+      document.getElementById('aBar').style.width = s.affection + '%';
+
+      const em = s.emotion || 'happy';
+      document.getElementById('moodName').textContent = NAMES[em] || 'Happy';
+      document.getElementById('moodDesc').textContent = DESCS[em] || '';
+
+      // Badges
+      document.getElementById('badgeNight').classList.toggle('show', !!s.isNight);
+      document.getElementById('badgeSunny').classList.toggle('show', s.weather === 'clear');
+      document.getElementById('badgeRain').classList.toggle('show',  s.weather === 'rain');
+      document.getElementById('badgeStorm').classList.toggle('show', s.weather === 'storm');
+      document.getElementById('badgeSnow').classList.toggle('show',  s.weather === 'snow');
+      document.getElementById('badgeYap').classList.toggle('show',   !!s.isYapping);
+      document.getElementById('badgeAnn').classList.toggle('show',   !!s.isAnnoyed);
+    });
+
+    // Draggable panel
+    const bar = document.getElementById('dragBar');
+    let drag = false, ox = 0, oy = 0;
+    bar.addEventListener('mousedown', e => { drag=true; ox=e.screenX-window.screenX; oy=e.screenY-window.screenY; });
+    document.addEventListener('mousemove', e => { if(drag) window.moveTo(e.screenX-ox, e.screenY-oy); });
+    document.addEventListener('mouseup', () => { drag=false; });
+  </script>
+</body>
+</html>
